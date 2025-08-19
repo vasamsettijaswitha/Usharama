@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Usharama Mart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f7f7f7;
+        }
+        nav {
+            background: #0a4d8c;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        header {
+            background: #b3d9ff;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .section {
+            display: none;
+            padding: 20px;
+            max-width: 700px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .active {
+            display: block;
+        }
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .product {
+            background: #f9f9f9;
+            margin: 10px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            width: 200px;
+            text-align: left;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .contact-form label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .contact-form input, .contact-form textarea {
+            margin-bottom: 15px;
+            padding: 8px;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+        }
+        .contact-form button {
+            background: #0a4d8c;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('products')">Products</a>
+        <a onclick="showSection('about')">About</a>
+        <a onclick="showSection('contact')">Contact</a>
+    </nav>
+    <header>
+        <h1>Usharama Mart</h1>
+        <p>Your one-stop shop for quality products!</p>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <h2>Welcome to Usharama Mart</h2>
+        <p>Discover a wide variety of quality products at unbeatable prices. Experience hassle-free shopping with exceptional customer service.</p>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <h2>Our Products</h2>
+        <div class="product-list">
+            <div class="product">
+                <h3>Product 1</h3>
+                <p>Description of Product 1.</p>
+                <span>Price: $10</span>
+            </div>
+            <div class="product">
+                <h3>Product 2</h3>
+                <p>Description of Product 2.</p>
+                <span>Price: $20</span>
+            </div>
+            <div class="product">
+                <h3>Product 3</h3>
+                <p>Description of Product 3.</p>
+                <span>Price: $30</span>
+            </div>
+            <!-- Add more products as needed -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2>About Us</h2>
+        <p>
+            Usharama Mart is dedicated to providing quality products at great prices. Founded in 2025, we strive for customer satisfaction and excellence.
+            Our mission is to make shopping easy and enjoyable for everyone.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2>Contact Us</h2>
+        <form class="contact-form" onsubmit="submitContactForm(event)">
+            <label>Name:</label>
+            <input type="text" name="name" required>
+            <label>Email:</label>
+            <input type="email" name="email" required>
+            <label>Message:</label>
+            <textarea name="message" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function submitContactForm(event) {
+            event.preventDefault();
+            alert('Thank you for contacting Usharama Mart!');
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
